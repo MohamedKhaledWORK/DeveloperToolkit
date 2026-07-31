@@ -30,7 +30,7 @@ namespace DeveloperToolkit.Repository
 
         public int Count()
         {
-            return _storage.Load().Count;
+            return _storage.Load().Count; 
         }
 
         public int Count(Func<T, bool> predicate)
