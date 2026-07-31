@@ -38,15 +38,21 @@ namespace DeveloperToolkit.Repository
             return _storage.Load().Count(predicate);
         }
 
-        public void Delete(int id)
+        public bool Delete(int id)
         {
-           var items = _storage.Load();
-           var item= items.FirstOrDefault(x=>x.Id == id);
-            if (item != null)
-            {
-                items.Remove(item);
-                _storage.Save(items);
-            }
+            var items = _storage.Load();
+            var item = items.FirstOrDefault(x => x.Id == id);
+
+            if (item is null) return false;
+
+            items.Remove(item);
+            _storage.Save(items);
+            return true;
+        }
+
+        public IEnumerable<T> Find(Func<T, bool> predicate)
+        {
+            return _storage.Load().Where(predicate).ToList();
         }
 
         public IEnumerable<T> GetAll()

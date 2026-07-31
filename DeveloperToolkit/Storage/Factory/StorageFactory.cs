@@ -1,5 +1,6 @@
 ﻿using DeveloperToolkit.Interface;
 using DeveloperToolkit.Storage.Interfaces;
+using DeveloperToolkit.Storage.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,7 +24,7 @@ namespace DeveloperToolkit.Storage.Factory
             {
                 throw new InvalidOperationException($"No storage implementation found for type {typeof(T).FullName}");
             }
-            return new Jsonstorage<T>(storageName);
+            return new JsonStorage<T>(storageName);
         }
     }
 }

@@ -13,7 +13,7 @@ namespace DeveloperToolkit.Repository
 
         void Update(T entity);
 
-        void Delete(int id);
+        bool Delete(int id);
 
         T? GetById(int id);
 
@@ -24,6 +24,7 @@ namespace DeveloperToolkit.Repository
         int Count();
 
         int Count(Func<T, bool> predicate);
+        IEnumerable<T> Find(Func<T, bool> predicate);
 
     }
 }
